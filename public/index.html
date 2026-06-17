@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galería Multimedia</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <div class="fondo">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<div class="contenedor">
+
+    <h1>🎵 Galería Multimedia</h1>
+
+
+    <form id="formulario" enctype="multipart/form-data">
+
+        <input
+        type="text"
+        id="titulo"
+        placeholder="Título"
+        required>
+
+
+        <select id="tipo">
+
+            <option value="imagen">
+
+                Imagen
+
+            </option>
+
+
+            <option value="audio">
+
+                Audio
+
+            </option>
+
+        </select>
+
+
+
+        <input
+
+        type="file"
+
+        id="imagen"
+
+        name="imagen"
+
+        accept="image/*">
+
+
+
+        <input
+
+        type="file"
+
+        id="audio"
+
+        name="audio"
+
+        accept="audio/*">
+
+
+
+        <button type="submit">
+
+            Guardar
+
+        </button>
+
+
+    </form>
+
+
+
+    <div id="galeria"></div>
+
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
