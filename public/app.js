@@ -15,9 +15,15 @@ formulario.addEventListener('submit', async (e) => {
     );
 
     formData.append(
+        'tags',
+        document.getElementById('tags').value
+    );
+
+    formData.append(
         'tipo',
         document.getElementById('tipo').value
     );
+
 
 
     const imagen = document.getElementById('imagen').files[0];
@@ -81,6 +87,8 @@ async function obtenerArchivos() {
             <h3>${archivo.titulo}</h3>
 
             <p>${archivo.tipo}</p>
+
+            <p>${archivo.tags.join(' • ')}</p>
 
 ${
 

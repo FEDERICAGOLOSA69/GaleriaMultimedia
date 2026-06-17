@@ -2,46 +2,36 @@ const mongoose = require('mongoose');
 
 const multimediaSchema = new mongoose.Schema({
 
-    titulo:{
+titulo:{
+    type:String,
+    required:true
+},
 
-        type:String,
+tipo:{
+    type:String,
+    required:true
+},
 
-        required:true
+imagen:{
+    type:String,
+    default:''
+},
 
-    },
+audio:{
+    type:String,
+    default:''
+},
 
-    tipo:{
+tags:[String],
 
-        type:String,
-
-        required:true
-
-    },
-
-    imagen:{
-
-        type:String,
-
-        default:''
-
-    },
-
-    audio:{
-
-        type:String,
-
-        default:''
-
-    },
-
-    fecha:{
-
-        type:Date,
-
-        default:Date.now
-
-    }
+fecha:{
+    type:Date,
+    default:Date.now
+}
 
 });
 
-module.exports = mongoose.model('Multimedia', multimediaSchema);
+module.exports = mongoose.model(
+'Multimedia',
+multimediaSchema
+);

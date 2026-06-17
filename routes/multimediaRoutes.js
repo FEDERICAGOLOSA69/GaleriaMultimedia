@@ -55,7 +55,7 @@ async(req,res)=>{
 
 try{
 
-const { titulo, tipo } = req.body;
+const { titulo, tipo, tags } = req.body;
 
 
 if(!titulo || !tipo){
@@ -87,7 +87,13 @@ req.files && req.files.audio
 
 : '';
 
+const arregloTags =
 
+tags
+
+? tags.split(',').map(tag => tag.trim())
+
+: [];
 
 const nuevo = new Multimedia({
 
@@ -97,7 +103,9 @@ tipo,
 
 imagen,
 
-audio
+audio,
+
+tags: arregloTags
 
 });
 
