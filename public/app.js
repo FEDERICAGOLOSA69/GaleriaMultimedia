@@ -1,6 +1,14 @@
 const formulario = document.getElementById('formulario');
 const galeria = document.getElementById('galeria');
+const buscador = document.getElementById('buscador');
 
+buscador.addEventListener('input', () => {
+
+    obtenerArchivos(
+        buscador.value.toLowerCase()
+    );
+
+});
 
 // GUARDAR
 formulario.addEventListener('submit', async (e) => {
@@ -68,7 +76,7 @@ formulario.addEventListener('submit', async (e) => {
 
 
 // MOSTRAR
-async function obtenerArchivos() {
+async function obtenerArchivos(filtro = '') {
 
     const respuesta = await fetch('/api/multimedia');
 
@@ -79,6 +87,17 @@ async function obtenerArchivos() {
 
 
     datos.forEach(archivo => {
+
+        const coincide =
+
+archivo.titulo.toLowerCase().includes(filtro)
+
+||
+
+archivo.tags.join(' ').toLowerCase().includes(filtro);
+
+
+if (!coincide && filtro !== '') return;
 
         galeria.innerHTML += `
 
@@ -129,11 +148,20 @@ archivo.audio
 
             <br><br>
 
-            <button onclick="eliminarArchivo('${archivo._id}')">
+<button onclick="editarArchivo(
+'${archivo._id}',
+'${archivo.titulo}'
+)">
 
-                Eliminar
+Editar
 
-            </button>
+</button>
+
+<button onclick="eliminarArchivo('${archivo._id}')">
+
+Eliminar
+
+</button>
 
         </div>
 
@@ -160,7 +188,42 @@ async function eliminarArchivo(id) {
 
 }
 
+async function editarArchivo(id, tituloActual){
 
+const nuevoTitulo = prompt(
+
+'Nuevo título:',
+
+tituloActual
+
+);
+
+
+if(!nuevoTitulo) return;
+
+
+await fetch(`/api/multimedia/${id}`,{
+
+method:'PUT',
+
+headers:{
+
+'Content-Type':'application/json'
+
+},
+
+body:JSON.stringify({
+
+titulo:nuevoTitulo
+
+})
+
+});
+
+
+obtenerArchivos();
+
+}
 
 // CARGAR AL INICIO
 obtenerArchivos();
